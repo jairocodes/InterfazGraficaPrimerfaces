@@ -1,6 +1,5 @@
 package model;
 
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,6 +17,6 @@ public class Project {
     private String description;
     private String nameProject;
     private Date fecha;
-    private Admin Admin;
+    private Admin admin;
 
 }
