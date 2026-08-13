@@ -11,20 +11,16 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import model.Comentario;
-import model.Project;
-import model.Projecto;
 import model.Response;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.awt.geom.RectangularShape;
-import java.io.*;
+import java.io.Serializable;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @Named
@@ -41,7 +37,7 @@ public class CommentaryBean implements Serializable {
     private int page;
     private int totalPage;
     private Comentario selectedCommentary = new Comentario();
-    private static final Logger logger = LogManager.getLogger(ProjectBean.class);
+    private static final Logger logger = LogManager.getLogger(CommentaryBean.class);
     private int lastId = 0;
     private static final HttpClient httpClient = HttpClient.newHttpClient();
     private static final ObjectMapper mapper = new ObjectMapper()
@@ -60,7 +56,7 @@ public class CommentaryBean implements Serializable {
         commentary = new ArrayList<>();
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(new URI("http://localhost:8081/Comentario?page=" + pages))
+                    .uri(new URI(ApiConfig.BASE_URL + "/Comentario?page=" + pages))
                     .GET()
                     .build();
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
@@ -69,7 +65,6 @@ public class CommentaryBean implements Serializable {
                 commentary = apiResponse.getData();
                 page = apiResponse.getPage();
                 totalPage = apiResponse.getTotalPages();
-                System.out.println(commentary);
             } else {
                 logger.error("Error al obtener comentarios: " + response.statusCode());
             }
@@ -88,7 +83,7 @@ public class CommentaryBean implements Serializable {
         try {
 
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(new URI("http://localhost:8081/Comentario/save"))
+                    .uri(new URI(ApiConfig.BASE_URL + "/Comentario/save"))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(selectedCommentary)))
                     .build();

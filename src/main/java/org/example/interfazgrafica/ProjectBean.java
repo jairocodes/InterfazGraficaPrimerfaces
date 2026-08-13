@@ -7,9 +7,7 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
 import model.Project;
-import model.Projecto;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,14 +50,13 @@ public class ProjectBean implements Serializable {
         projects = new ArrayList<>();
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(new URI("http://localhost:8081/Project"))
+                    .uri(new URI(ApiConfig.BASE_URL + "/Project"))
                     .GET()
                     .build();
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() == 200) {
                 Project[] projectArray = mapper.readValue(response.body(), Project[].class);
                 projects.addAll(Arrays.asList(projectArray));
-                System.out.println(projects);
             } else {
                 logger.error("Error al obtener comentarios: " + response.statusCode());
             }
